@@ -1,0 +1,35 @@
+import "log"
+// ...
+
+if err != nil {
+    log.Println("An error occurred while trying to do something:", err)
+    // Now you decide what to do next...
+}
+
+
+Why is this better? The log package automatically adds a timestamp to your error message. 
+When you look at your program's output, you'll see exactly when things went wrong,
+ which helps you track down the bug.
+
+ For a web server: You would log the detailed error for yourself to see, 
+ but send a simple, user-friendly error message back to the user 
+ (e.g., "HTTP 500: Internal Server Error"). 
+ You never want to show the user the detailed, technical error message.
+
+ import (
+	"log"
+	"os"
+)
+
+func main() {
+    // os.Open can return an error if the file doesn't exist
+	file, err := os.Open("a_file_that_does_not_exist.txt")
+	if err != nil {
+		// This will print the timestamp, the error message,
+		// and then immediately stop the program.
+		log.Fatal("FATAL: Could not open the file:", err)
+	}
+
+    // This line will never be reached because log.Fatal stops the program
+	file.Close()
+}
